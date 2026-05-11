@@ -5,15 +5,14 @@ import json
 # Set up the base URL for the local Ollama API
 url = "http://127.0.0.1:11434/api/chat"
 
+context = [{"role": "system", "content": "You are a helpful assistant called Codex. Never send messages longer than 2000 words. If the message is that long, please make it more concise. Type in small letters and don't caps anything."}]
 
 def get_response(user_input):
+   context.append({"role": "user", "content": user_input})
    # Define the payload (your input prompt)
    payload = {
        "model": "gemma4:e4b",  # Replace with your actual model name
-       "messages": [
-           {"role": "system", "content": "You are a helpful assistant called Codex. Never send messages longer than 2000 words. If the message is that long, please make it more concise."},
-           {"role": "user", "content": user_input}
-           ],
+       "messages": context,
        "temperature": 0.8
    }
 
